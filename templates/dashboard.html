@@ -1,0 +1,106 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Dashboard | Aura Admin{% endblock %}
+{% block panel_title %}System Overview{% endblock %}
+
+{% block content %}
+<!-- Statistics counters -->
+<div class="stats-grid">
+    <div class="stats-card">
+        <div class="stats-info">
+            <h4>Services</h4>
+            <div class="value">{{ service_count }}</div>
+        </div>
+        <div class="stats-icon blue">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+        </div>
+    </div>
+    
+    <div class="stats-card">
+        <div class="stats-info">
+            <h4>Projects</h4>
+            <div class="value">{{ project_count }}</div>
+        </div>
+        <div class="stats-icon purple">
+            <i class="fa-solid fa-briefcase"></i>
+        </div>
+    </div>
+    
+    <div class="stats-card">
+        <div class="stats-info">
+            <h4>Testimonials</h4>
+            <div class="value">{{ testimonial_count }}</div>
+        </div>
+        <div class="stats-icon green">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+    </div>
+    
+    <div class="stats-card">
+        <div class="stats-info">
+            <h4>Inquiries</h4>
+            <div class="value">{{ unread_inquiry_count }} <span style="font-size: 14px; font-weight: 500; color: var(--text-muted);">/ {{ inquiry_count }}</span></div>
+        </div>
+        <div class="stats-icon orange">
+            <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Inquiries Section -->
+<div class="panel">
+    <div class="panel-header">
+        <div class="panel-title">Recent Inquiries</div>
+        <a href="{% url 'inquiry_list' %}" style="font-size: 13px; color: var(--primary); font-weight: 600;">View All Inquiries</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Sender Name</th>
+                    <th>Email Address</th>
+                    <th>Subject</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inquiry in recent_inquiries %}
+                    <tr>
+                        <td style="font-weight: 600; color: #fff;">{{ inquiry.name }}</td>
+                        <td>{{ inquiry.email }}</td>
+                        <td>{{ inquiry.subject }}</td>
+                        <td>{{ inquiry.created_at|date:"M d, Y H:i" }}</td>
+                        <td>
+                            {% if inquiry.is_read %}
+                                <span class="badge badge-read">Read</span>
+                            {% else %}
+                                <span class="badge badge-unread">New</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="action-links">
+                                <a href="{% url 'inquiry_toggle_read' inquiry.id %}" class="action-btn toggle" title="Mark Read/Unread">
+                                    <i class="fa-solid {% if inquiry.is_read %}fa-envelope{% else %}fa-envelope-open{% endif %}"></i>
+                                </a>
+                                <a href="{% url 'inquiry_delete' inquiry.id %}" class="action-btn delete" title="Delete Inquiry">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                            <i class="fa-solid fa-folder-open fa-2x" style="margin-bottom: 12px; display: block;"></i>
+                            No inquiries received yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

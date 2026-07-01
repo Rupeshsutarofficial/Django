@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Aura Dynamic Agency{% endblock %}</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container navbar">
+            <a href="{% url 'home' %}" class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>AURA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Work</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'dashboard_home' %}" class="btn btn-secondary">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </a>
+                {% else %}
+                    <a href="{% url 'admin_login' %}" class="btn btn-secondary">
+                        <i class="fa-solid fa-lock"></i> Client Login
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Block -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Aura Creative Agency. Powered by Django. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

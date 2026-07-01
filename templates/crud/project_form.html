@@ -1,0 +1,38 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}{{ title }} | Aura Admin{% endblock %}
+{% block panel_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="panel" style="max-width: 600px; margin: 0 auto;">
+    <div class="panel-header">
+        <div class="panel-title">{{ title }}</div>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="admin-form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 4px;">{{ field.help_text }}</span>
+                {% endif %}
+                {% if field.errors %}
+                    <span style="font-size: 12px; color: var(--danger); display: block; margin-top: 4px;">{{ field.errors.0 }}</span>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn-admin btn-admin-save">
+                <i class="fa-solid fa-save"></i> Save Changes
+            </button>
+            <a href="{% url 'project_list' %}" class="btn-admin btn-admin-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

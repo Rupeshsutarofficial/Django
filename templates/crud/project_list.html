@@ -1,0 +1,80 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Manage Projects | Aura Admin{% endblock %}
+{% block panel_title %}Manage Projects{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <div class="panel-title">Portfolio Projects</div>
+        <div class="panel-action">
+            <a href="{% url 'project_add' %}" class="btn-add">
+                <i class="fa-solid fa-plus"></i> Add New Project
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th style="width: 100px;">Preview</th>
+                    <th>Project Title</th>
+                    <th>Category</th>
+                    <th>Live URL</th>
+                    <th>Created</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for project in projects %}
+                    <tr>
+                        <td>
+                            {% if project.image %}
+                                <img src="{{ project.image.url }}" alt="{{ project.title }}" class="table-img">
+                            {% else %}
+                                <div class="table-img" style="background:#1e293b; display:flex; align-items:center; justify-content:center;">
+                                    <i class="fa-solid fa-image" style="color:var(--text-muted)"></i>
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td style="font-weight: 600; color: #fff;">{{ project.title }}</td>
+                        <td>
+                            <span class="user-badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);">
+                                {{ project.get_category_display }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if project.url %}
+                                <a href="{{ project.url }}" target="_blank" style="color: var(--info); font-size: 13px; font-weight: 600;">
+                                    {{ project.url }} <i class="fa-solid fa-external-link" style="font-size: 10px;"></i>
+                                </a>
+                            {% else %}
+                                <span style="color: var(--text-muted); font-style: italic;">None</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ project.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <div class="action-links">
+                                <a href="{% url 'project_edit' project.id %}" class="action-btn edit" title="Edit Project">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a href="{% url 'project_delete' project.id %}" class="action-btn delete" title="Delete Project">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                            <i class="fa-solid fa-folder-open fa-2x" style="margin-bottom: 12px; display: block;"></i>
+                            No projects created yet. Click "Add New Project" to get started.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

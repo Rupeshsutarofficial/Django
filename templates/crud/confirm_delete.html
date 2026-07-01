@@ -1,0 +1,31 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}{{ title }} | Aura Admin{% endblock %}
+{% block panel_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="panel" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <div class="panel-header" style="justify-content: center; border: none; margin-bottom: 16px;">
+        <div class="panel-title" style="color: var(--danger); font-size: 22px;">
+            <i class="fa-solid fa-triangle-exclamation fa-2x" style="margin-bottom: 16px; display: block;"></i>
+            Confirm Deletion
+        </div>
+    </div>
+    
+    <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 32px;">
+        Are you sure you want to delete <strong>"{{ item }}"</strong>? This action is permanent and cannot be undone.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-actions" style="justify-content: center;">
+            <button type="submit" class="btn-admin" style="background: var(--danger); border: none; color: #fff;">
+                <i class="fa-solid fa-trash"></i> Yes, Delete Item
+            </button>
+            <a href="{% url cancel_url %}" class="btn-admin btn-admin-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

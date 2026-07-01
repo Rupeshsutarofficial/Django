@@ -1,0 +1,69 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Manage Inquiries | Aura Admin{% endblock %}
+{% block panel_title %}Client Inquiries{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <div class="panel-title">Inbox Inquiries</div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th style="width: 150px;">Sender</th>
+                    <th style="width: 180px;">Email Address</th>
+                    <th style="width: 180px;">Subject</th>
+                    <th>Message Details</th>
+                    <th style="width: 140px;">Date Received</th>
+                    <th style="width: 100px;">Status</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inquiry in inquiries %}
+                    <tr style="{% if not inquiry.is_read %}background: rgba(99, 102, 241, 0.02);{% endif %}">
+                        <td style="font-weight: 600; color: #fff;">{{ inquiry.name }}</td>
+                        <td>
+                            <a href="mailto:{{ inquiry.email }}" style="color: var(--text-secondary); text-decoration: underline;">
+                                {{ inquiry.email }}
+                            </a>
+                        </td>
+                        <td style="font-weight: 500;">{{ inquiry.subject }}</td>
+                        <td style="color: var(--text-secondary); max-width: 250px; overflow-wrap: break-word; white-space: normal;">
+                            {{ inquiry.message }}
+                        </td>
+                        <td>{{ inquiry.created_at|date:"M d, Y H:i" }}</td>
+                        <td>
+                            {% if inquiry.is_read %}
+                                <span class="badge badge-read">Read</span>
+                            {% else %}
+                                <span class="badge badge-unread">New</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="action-links">
+                                <a href="{% url 'inquiry_toggle_read' inquiry.id %}" class="action-btn toggle" title="Toggle Read Status">
+                                    <i class="fa-solid {% if inquiry.is_read %}fa-envelope{% else %}fa-envelope-open{% endif %}"></i>
+                                </a>
+                                <a href="{% url 'inquiry_delete' inquiry.id %}" class="action-btn delete" title="Delete Inquiry">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                            <i class="fa-solid fa-envelope-open-text fa-2x" style="margin-bottom: 12px; display: block;"></i>
+                            No inquiries in your inbox.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

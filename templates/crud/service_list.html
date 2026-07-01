@@ -1,0 +1,66 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Manage Services | Aura Admin{% endblock %}
+{% block panel_title %}Manage Services{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <div class="panel-title">Services Portfolio</div>
+        <div class="panel-action">
+            <a href="{% url 'service_add' %}" class="btn-add">
+                <i class="fa-solid fa-plus"></i> Add New Service
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Icon</th>
+                    <th>Service Title</th>
+                    <th>Description</th>
+                    <th style="width: 100px;">Sort Order</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                    <tr>
+                        <td>
+                            <div style="font-size: 20px; color: var(--primary); background: rgba(99, 102, 241, 0.1); width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa-solid {{ service.icon }}"></i>
+                            </div>
+                        </td>
+                        <td style="font-weight: 600; color: #fff;">{{ service.title }}</td>
+                        <td style="color: var(--text-secondary); max-width: 400px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            {{ service.description }}
+                        </td>
+                        <td>
+                            <span class="user-badge" style="background: rgba(255,255,255,0.03);">{{ service.order }}</span>
+                        </td>
+                        <td>
+                            <div class="action-links">
+                                <a href="{% url 'service_edit' service.id %}" class="action-btn edit" title="Edit Service">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a href="{% url 'service_delete' service.id %}" class="action-btn delete" title="Delete Service">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                            <i class="fa-solid fa-folder-open fa-2x" style="margin-bottom: 12px; display: block;"></i>
+                            No services added yet. Click "Add New Service" to get started.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

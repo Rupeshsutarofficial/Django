@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Admin | Secure Sign In</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Admin Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <div class="login-header">
+            <h1>AURA<span>Admin</span></h1>
+            <p>Enter your administrator credentials to sign in</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}error{% else %}{{ message.tags }}{% endif %}" style="margin-bottom: 20px;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>{{ message }}</span>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form action="{% url 'admin_login' %}" method="POST">
+            {% csrf_token %}
+            <div class="admin-form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" class="admin-form-control" placeholder="e.g. admin" required>
+            </div>
+            
+            <div class="admin-form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" class="admin-form-control" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px;">
+            <a href="{% url 'home' %}" style="color: var(--text-secondary); font-size: 13px; font-weight: 500;">
+                <i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i> Back to Public Homepage
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

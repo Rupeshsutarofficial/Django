@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Aura Admin Dashboard{% endblock %}</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Admin Custom Styles -->
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-square-poll-vertical"></i> <span>AURA</span> Control
+            </div>
+            <ul class="sidebar-menu">
+                <li class="{% if active_tab == 'dashboard' %}active{% endif %}">
+                    <a href="{% url 'dashboard_home' %}">
+                        <i class="fa-solid fa-gauge"></i> Overview
+                    </a>
+                </li>
+                <li class="{% if active_tab == 'services' %}active{% endif %}">
+                    <a href="{% url 'service_list' %}">
+                        <i class="fa-solid fa-hand-holding-heart"></i> Services
+                    </a>
+                </li>
+                <li class="{% if active_tab == 'projects' %}active{% endif %}">
+                    <a href="{% url 'project_list' %}">
+                        <i class="fa-solid fa-briefcase"></i> Projects
+                    </a>
+                </li>
+                <li class="{% if active_tab == 'testimonials' %}active{% endif %}">
+                    <a href="{% url 'testimonial_list' %}">
+                        <i class="fa-solid fa-comments"></i> Testimonials
+                    </a>
+                </li>
+                <li class="{% if active_tab == 'inquiries' %}active{% endif %}">
+                    <a href="{% url 'inquiry_list' %}">
+                        <i class="fa-solid fa-envelope-open-text"></i> Inquiries
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="{% url 'admin_logout' %}" class="logout-btn">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Top Bar -->
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h2>{% block panel_title %}Control Center{% endblock %}</h2>
+                </div>
+                <div class="topbar-user">
+                    <a href="{% url 'home' %}" class="view-site-link" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Public Site
+                    </a>
+                    <div class="user-badge">
+                        <i class="fa-solid fa-user-shield"></i> {{ user.username }}
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Container -->
+            <div class="content-body">
+                <!-- Django Messages Frame -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}error{% else %}{{ message.tags }}{% endif %}">
+                            <i class="fa-solid {% if message.tags == 'success' %}fa-circle-check{% elif message.tags == 'error' %}fa-triangle-exclamation{% else %}fa-circle-info{% endif %}"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

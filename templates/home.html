@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Aura | Creative Design & Web Agency{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <span class="hero-tag">Digital Innovation Hub</span>
+        <h1>We Create High-Impact<br><span class="gradient-text">Digital Experiences</span></h1>
+        <p>A full-service digital agency focused on building premium websites, mobile applications, and custom software solutions that elevate businesses.</p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start a Project <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#portfolio" class="btn btn-secondary">Explore Work</a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Core Services</h2>
+            <p>We combine design expertise with clean engineering to deliver scalable and performant digital assets.</p>
+        </div>
+        
+        <div class="services-grid">
+            {% for service in services %}
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid {{ service.icon }}"></i>
+                    </div>
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description }}</p>
+                </div>
+            {% empty %}
+                <!-- Beautiful default cards if no database items exist yet -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Highly customized and responsive web applications utilizing cutting edge systems.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Mobile Design</h3>
+                    <p>Beautiful cross-platform iOS and Android apps built with modern workflows.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>UI/UX Architecture</h3>
+                    <p>Interactive interfaces and prototype layouts optimized for seamless user journeys.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="portfolio">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Work</h2>
+            <p>Explore some of our latest web, mobile, and design creations.</p>
+        </div>
+
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="mobile">Mobile</button>
+            <button class="filter-btn" data-filter="design">UI/UX</button>
+            <button class="filter-btn" data-filter="marketing">Marketing</button>
+        </div>
+
+        <div class="portfolio-grid">
+            {% for project in projects %}
+                <div class="portfolio-item" data-category="{{ project.category }}">
+                    <div class="portfolio-image">
+                        {% if project.image %}
+                            <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                        {% else %}
+                            <div style="width:100%; height:100%; background: #1e293b; display:flex; align-items:center; justify-content:center;">
+                                <i class="fa-solid fa-image fa-2x" style="color:var(--text-muted)"></i>
+                            </div>
+                        {% endif %}
+                        <div class="portfolio-overlay">
+                            {% if project.url %}
+                                <a href="{{ project.url }}" target="_blank" class="btn btn-primary"><i class="fa-solid fa-link"></i> View Live</a>
+                            {% else %}
+                                <span class="badge badge-unread" style="font-size: 14px;">Case Study</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">{{ project.get_category_display }}</span>
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.description }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="portfolio-item" data-category="web">
+                    <div class="portfolio-image">
+                        <div style="width:100%; height:100%; background: linear-gradient(135deg, #1e1b4b, #311042); display:flex; align-items:center; justify-content:center;">
+                            <i class="fa-solid fa-globe fa-3x" style="color:var(--primary)"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">Web Development</span>
+                        <h3>Quantum Platform</h3>
+                        <p>A sample dashboard designed for high scale corporate analytics and reporting.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="mobile">
+                    <div class="portfolio-image">
+                        <div style="width:100%; height:100%; background: linear-gradient(135deg, #064e3b, #022c22); display:flex; align-items:center; justify-content:center;">
+                            <i class="fa-solid fa-mobile-button fa-3x" style="color:#10b981"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">Mobile Apps</span>
+                        <h3>HealthTracker App</h3>
+                        <p>Premium lifestyle tracking app with dashboard graphs and device sync.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Clients Say</h2>
+            <p>Don't take our word for it. Here is the feedback from our client partners.</p>
+        </div>
+
+        <div class="testimonials-grid">
+            {% for testimonial in testimonials %}
+                <div class="testimonial-card">
+                    <p class="testimonial-feedback">{{ testimonial.feedback }}</p>
+                    <div class="testimonial-client">
+                        {% if testimonial.avatar %}
+                            <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.client_name }}" class="client-avatar">
+                        {% else %}
+                            <div class="client-avatar" style="background:#4f46e5; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">
+                                {{ testimonial.client_name|slice:":1" }}
+                            </div>
+                        {% endif %}
+                        <div class="client-info">
+                            <h4>{{ testimonial.client_name }}</h4>
+                            <p>{{ testimonial.client_role }}{% if testimonial.company %}, {{ testimonial.company }}{% endif %}</p>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="testimonial-card">
+                    <p class="testimonial-feedback">The development team exceeded our design expectations. They built a highly interactive site that instantly improved client retention and inquiries.</p>
+                    <div class="testimonial-client">
+                        <div class="client-avatar" style="background:#0ea5e9; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">S</div>
+                        <div class="client-info">
+                            <h4>Sarah Jenkins</h4>
+                            <p>Marketing Manager, Apex Technologies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-feedback">The custom dashboard interface is extremely intuitive. The transition from our old system to this bespoke solution was incredibly smooth.</p>
+                    <div class="testimonial-client">
+                        <div class="client-avatar" style="background:#a855f7; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">M</div>
+                        <div class="client-info">
+                            <h4>Michael Vance</h4>
+                            <p>Founder, Innovate Labs</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Let's Collaborate</h3>
+                <p>Have an idea or a project in mind? Fill out the form, and our engineering team will get back to you within 24 hours.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-text">
+                            <h5>Email Us</h5>
+                            <p>hello@auradigital.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-text">
+                            <h5>Call Us</h5>
+                            <p>+1 (555) 902-8833</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-text">
+                            <h5>Visit Us</h5>
+                            <p>Silicon Valley, CA, USA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <!-- Response Messages -->
+                <div id="form-response" class="alert" style="display: none;"></div>
+
+                <form id="contact-form" action="{% url 'submit_inquiry' %}" method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="{{ form.name.id_for_label }}">Full Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email Address</label>
+                        {{ form.email }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.subject.id_for_label }}">Subject</label>
+                        {{ form.subject }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.message.id_for_label }}">Message Details</label>
+                        {{ form.message }}
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+                        Send Message <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

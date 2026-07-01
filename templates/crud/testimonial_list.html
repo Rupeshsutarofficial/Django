@@ -1,0 +1,70 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Manage Testimonials | Aura Admin{% endblock %}
+{% block panel_title %}Manage Testimonials{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <div class="panel-title">Client Feedback</div>
+        <div class="panel-action">
+            <a href="{% url 'testimonial_add' %}" class="btn-add">
+                <i class="fa-solid fa-plus"></i> Add Testimonial
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Client</th>
+                    <th>Client Name</th>
+                    <th>Position / Role</th>
+                    <th>Company</th>
+                    <th>Feedback Text</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for testimonial in testimonials %}
+                    <tr>
+                        <td>
+                            {% if testimonial.avatar %}
+                                <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.client_name }}" class="table-img" style="border-radius: 50%;">
+                            {% else %}
+                                <div class="table-img" style="border-radius: 50%; background:#a855f7; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">
+                                    {{ testimonial.client_name|slice:":1" }}
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td style="font-weight: 600; color: #fff;">{{ testimonial.client_name }}</td>
+                        <td>{{ testimonial.client_role }}</td>
+                        <td style="color: var(--text-secondary);">{{ testimonial.company|default:"Freelance" }}</td>
+                        <td style="color: var(--text-muted); max-width: 350px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            {{ testimonial.feedback }}
+                        </td>
+                        <td>
+                            <div class="action-links">
+                                <a href="{% url 'testimonial_edit' testimonial.id %}" class="action-btn edit" title="Edit Testimonial">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a href="{% url 'testimonial_delete' testimonial.id %}" class="action-btn delete" title="Delete Testimonial">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                            <i class="fa-solid fa-folder-open fa-2x" style="margin-bottom: 12px; display: block;"></i>
+                            No testimonials received yet. Click "Add Testimonial" to create one.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
